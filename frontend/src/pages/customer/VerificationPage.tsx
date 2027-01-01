@@ -58,24 +58,10 @@ export function VerificationPage() {
   const isRejected = status === "REJECTED" && !submitted;
 
   return (
-    <div style={{ maxWidth: "640px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        SAFETY & COMPLIANCE
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(2.75rem, 6vw, 4.5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        VERIFY IDENTITY.
-      </h1>
-      <p style={{ fontSize: "1.0625rem", color: "#F0C4BC", marginTop: "12px", fontWeight: 500 }}>
+    <div className="page-shell-sm">
+      <p className="kicker">SAFETY & COMPLIANCE</p>
+      <h1 className="page-title">VERIFY IDENTITY.</h1>
+      <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "10px", fontWeight: 500 }}>
         To reserve a two-wheeler in Jaipur, we verify your driving licence and Aadhaar card. This keeps both riders and vehicle owners secure.
       </p>
 

@@ -13,21 +13,18 @@ const TYPES = [
 
 const DEMO_PHOTO_SETS: Record<string, string[]> = {
   MOTORCYCLE: [
-    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-motorcycle.jpg",
+    "/images/hero-jaipur-motorcycle.jpg",
+    "/images/auth-rider-minimal.jpg",
   ],
   SCOOTER: [
-    "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-scooter.jpg",
   ],
   EBIKE: [
-    "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-ebike.jpg",
   ],
   BICYCLE: [
-    "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-bicycle.jpg",
   ],
 };
 
@@ -207,33 +204,21 @@ export function VehicleFormPage({ mode }: { mode: "create" | "edit" }) {
   const hasRcDoc = docQueue.some((d) => d.documentType === "VEHICLE_RC");
 
   return (
-    <div style={{ maxWidth: "880px", margin: "0 auto", padding: "56px 24px" }}>
+    <div className="page-shell-md">
       {/* Header */}
       <div>
-        <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-          OWNER FLEET MANAGEMENT
-        </p>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "20px" }}>
-          <h1
-            style={{
-              fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-              fontSize: "clamp(3rem, 7vw, 5rem)",
-              lineHeight: 0.9,
-              letterSpacing: "0.01em",
-              color: "#F9D3CD",
-              textTransform: "uppercase",
-              margin: "6px 0 0",
-            }}
-          >
+        <p className="kicker">OWNER FLEET MANAGEMENT</p>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
+          <h1 className="page-title">
             {mode === "create" ? "LIST A NEW RIDE." : "EDIT VEHICLE."}
           </h1>
           {mode === "edit" && vehicleStatus && (
-            <span style={{ fontSize: "0.875rem", fontWeight: 700, color: "#F9D3CD", textTransform: "uppercase", border: "1px solid #F9D3CD", padding: "4px 12px" }}>
+            <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#F9D3CD", textTransform: "uppercase", border: "1px solid #F9D3CD", padding: "4px 10px" }}>
               {vehicleStatus}
             </span>
           )}
         </div>
-        <p style={{ fontSize: "1.0625rem", color: "#F0C4BC", marginTop: "10px", fontWeight: 500 }}>
+        <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "8px", fontWeight: 500 }}>
           List your two-wheeler for vetted travelers. 2+ photos & RC certificate required for admin verification.
         </p>
       </div>

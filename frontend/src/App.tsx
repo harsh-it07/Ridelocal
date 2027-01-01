@@ -31,7 +31,6 @@ import {
   PaymentMonitoringPage,
   DisputesPage,
 } from "./pages/admin/AdminMonitoringPages";
-import { AdminProgramInfoPage } from "./pages/admin/AdminProgramInfoPage";
 
 const queryClient = new QueryClient();
 

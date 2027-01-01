@@ -37,24 +37,10 @@ export function VehicleApprovalPage() {
   }
 
   return (
-    <div style={{ maxWidth: "960px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        ADMINISTRATION
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        VEHICLE APPROVALS.
-      </h1>
-      <p style={{ fontSize: "1.0625rem", color: "#F0C4BC", marginTop: "12px" }}>
+    <div className="page-shell-md">
+      <p className="kicker">ADMINISTRATION</p>
+      <h1 className="page-title">VEHICLE APPROVALS.</h1>
+      <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "10px" }}>
         Review submitted two-wheelers, RC certificates, photos, and compliance.
       </p>
 

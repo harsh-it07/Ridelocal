@@ -37,17 +37,15 @@ export function PaymentPage() {
     } catch (err) { setError(getErrorMessage(err)); setStage("failed"); }
   }
 
-  if (error && !booking) return <div style={{ maxWidth: "520px", margin: "0 auto", padding: "56px 24px", color: "#FFAAAA", fontSize: "1.0625rem" }}>{error}</div>;
-  if (!booking) return <div style={{ maxWidth: "520px", margin: "0 auto", padding: "56px 24px" }}><Loader message="Loading payment record..." size="lg" /></div>;
+  if (error && !booking) return <div className="page-shell-sm" style={{ color: "#FFAAAA", fontSize: "1rem" }}>{error}</div>;
+  if (!booking) return <div className="page-shell-sm"><Loader message="Loading payment record..." size="lg" /></div>;
 
   return (
-    <div style={{ maxWidth: "520px", margin: "0 auto", padding: "56px 24px" }}>
+    <div className="page-shell-sm" style={{ maxWidth: "560px" }}>
       {stage === "select" && (
         <>
-          <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-            ESCROW PAYMENT GATEWAY
-          </p>
-          <h1 style={{ fontFamily: "'Bebas Neue'", fontSize: "3.5rem", color: "#F9D3CD", margin: "4px 0 0", letterSpacing: "0.01em" }}>
+          <p className="kicker">ESCROW PAYMENT GATEWAY</p>
+          <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "2.75rem", color: "#F9D3CD", margin: "4px 0 0", letterSpacing: "0.02em", lineHeight: 1 }}>
             ₹{booking.totalAmount}
           </h1>
           <p style={{ fontSize: "0.9375rem", color: "#FFFFFF", marginTop: "4px" }}>

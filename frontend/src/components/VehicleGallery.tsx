@@ -10,27 +10,42 @@ export function resolvePhotoUrl(url: string): string {
 
 const DEFAULT_FALLBACKS: Record<string, string[]> = {
   "royal enfield": [
-    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-motorcycle.jpg",
+    "/images/hero-jaipur-motorcycle.jpg",
+    "/images/auth-rider-minimal.jpg",
   ],
   classic: [
-    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-motorcycle.jpg",
+    "/images/hero-jaipur-motorcycle.jpg",
   ],
   activa: [
-    "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-scooter.jpg",
+  ],
+  scooter: [
+    "/images/vehicle-scooter.jpg",
+  ],
+  ebike: [
+    "/images/vehicle-ebike.jpg",
+  ],
+  "e-bike": [
+    "/images/vehicle-ebike.jpg",
+  ],
+  bicycle: [
+    "/images/vehicle-bicycle.jpg",
+  ],
+  cycle: [
+    "/images/vehicle-bicycle.jpg",
   ],
   default: [
-    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=80",
+    "/images/vehicle-motorcycle.jpg",
+    "/images/hero-jaipur-motorcycle.jpg",
   ],
 };
 
 function getEffectivePhotos(photos: string[] | undefined, altText: string): string[] {
-  if (photos && photos.length > 0) {
-    return photos.map(resolvePhotoUrl);
+  const custom = (photos || []).filter((u) => u && !u.includes("images.unsplash.com"));
+  if (custom.length > 0) {
+    return custom.map(resolvePhotoUrl);
   }
   const lower = altText.toLowerCase();
   for (const [key, list] of Object.entries(DEFAULT_FALLBACKS)) {
@@ -62,12 +77,13 @@ export function VehicleGallery({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      {/* Main Image Frame */}
+      {/* Main Image Frame — consistent 16:10 editorial ratio */}
       <div
         style={{
           position: "relative",
           width: "100%",
-          height: "440px",
+          aspectRatio: "16 / 10",
+          maxHeight: "460px",
           backgroundColor: "#4E050E",
           overflow: "hidden",
           border: "1px solid rgba(249, 211, 205, 0.25)",
@@ -80,6 +96,7 @@ export function VehicleGallery({
             width: "100%",
             height: "100%",
             objectFit: "cover",
+            objectPosition: "center",
             display: "block",
             cursor: "pointer",
           }}
@@ -189,15 +206,15 @@ export function VehicleGallery({
               onClick={() => setActiveIndex(idx)}
               style={{
                 position: "relative",
-                width: "90px",
-                height: "60px",
+                width: "88px",
+                aspectRatio: "4 / 3",
                 flexShrink: 0,
                 overflow: "hidden",
                 border: activeIndex === idx ? "2px solid #F9D3CD" : "1px solid rgba(249, 211, 205, 0.25)",
                 backgroundColor: "#4E050E",
                 padding: 0,
                 cursor: "pointer",
-                opacity: activeIndex === idx ? 1 : 0.5,
+                opacity: activeIndex === idx ? 1 : 0.55,
               }}
             >
               <img

@@ -29,38 +29,24 @@ export function GetStartedPage() {
   const highlight = params.get("role");
 
   return (
-    <div style={{ maxWidth: "880px", margin: "0 auto", padding: "64px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        ONBOARDING
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        SELECT YOUR PATH.
-      </h1>
-      <p style={{ fontSize: "1.0625rem", color: "#F0C4BC", marginTop: "12px" }}>
+    <div className="page-shell-md">
+      <p className="kicker">ONBOARDING</p>
+      <h1 className="page-title">SELECT YOUR PATH.</h1>
+      <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "10px" }}>
         Choose how you would like to participate in RideLocal.
       </p>
 
-      <div style={{ marginTop: "48px" }}>
+      <div style={{ marginTop: "36px" }}>
         {OPTIONS.map((opt, i) => (
           <div
             key={opt.role}
             style={{
-              padding: "36px 0",
-              borderTop: i === 0 ? "1px solid rgba(249, 211, 205, 0.4)" : "1px solid rgba(249, 211, 205, 0.2)",
-              borderBottom: i === OPTIONS.length - 1 ? "1px solid rgba(249, 211, 205, 0.2)" : "none",
+              padding: "28px 0",
+              borderTop: i === 0 ? "1px solid rgba(249, 211, 205, 0.35)" : "1px solid rgba(249, 211, 205, 0.18)",
+              borderBottom: i === OPTIONS.length - 1 ? "1px solid rgba(249, 211, 205, 0.18)" : "none",
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "flex-start",
+              alignItems: "center",
               gap: "24px",
               flexWrap: "wrap",
             }}
@@ -69,27 +55,22 @@ export function GetStartedPage() {
               <h2
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: "2rem",
+                  fontSize: "1.75rem",
                   color: "#FFFFFF",
-                  letterSpacing: "0.02em",
+                  letterSpacing: "0.025em",
                   margin: 0,
+                  lineHeight: 1.05,
                 }}
               >
                 {opt.title}
               </h2>
-              <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "8px", maxWidth: "28rem", lineHeight: 1.6 }}>
+              <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "6px", maxWidth: "34rem", lineHeight: 1.55, marginBottom: 0 }}>
                 {opt.description}
               </p>
             </div>
             <Link
               to={opt.to}
               className={highlight === opt.role ? "btn-primary" : "btn-secondary"}
-              style={{
-                alignSelf: "center",
-                whiteSpace: "nowrap",
-                padding: "12px 24px",
-                fontSize: "0.875rem",
-              }}
             >
               {opt.cta}
             </Link>
@@ -97,7 +78,7 @@ export function GetStartedPage() {
         ))}
       </div>
 
-      <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "40px" }}>
+      <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "32px" }}>
         Already have an account?{" "}
         <Link to="/login" style={{ fontWeight: 700, color: "#FFFFFF", borderBottom: "1px solid #FFFFFF", paddingBottom: "1px", textDecoration: "none" }}>
           Sign In →

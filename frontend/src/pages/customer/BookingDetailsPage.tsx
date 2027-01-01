@@ -48,35 +48,25 @@ export function BookingDetailsPage() {
     finally { setBusy(false); }
   }
 
-  if (error) return <div style={{ maxWidth: "720px", margin: "0 auto", padding: "56px 24px", color: "#FFAAAA", fontSize: "1.0625rem" }}>{error}</div>;
-  if (!booking) return <div style={{ maxWidth: "720px", margin: "0 auto", padding: "56px 24px" }}><Loader message="Loading booking record..." size="lg" /></div>;
+  if (error) return <div className="page-shell-sm" style={{ color: "#FFAAAA", fontSize: "1rem" }}>{error}</div>;
+  if (!booking) return <div className="page-shell-sm"><Loader message="Loading booking record..." size="lg" /></div>;
 
   const canCancel = user?.role === "CUSTOMER" && ["PENDING_PAYMENT", "CONFIRMED"].includes(booking.status);
   const canPay = user?.role === "CUSTOMER" && booking.status === "PENDING_PAYMENT";
   const canReview = user?.role === "CUSTOMER" && booking.status === "COMPLETED" && !booking.review;
 
   return (
-    <div style={{ maxWidth: "720px", margin: "0 auto", padding: "56px 24px" }}>
+    <div className="page-shell-sm">
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "20px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", flexWrap: "wrap" }}>
         <div>
-          <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
+          <p className="kicker">
             BOOKING RECORD #{booking.id.slice(0, 8)}
           </p>
-          <h1
-            style={{
-              fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-              fontWeight: 800,
-              fontSize: "clamp(2rem, 5vw, 3.25rem)",
-              lineHeight: 0.95,
-              color: "#F9D3CD",
-              textTransform: "uppercase",
-              margin: "6px 0 0",
-            }}
-          >
+          <h1 className="page-title">
             {booking.vehicle?.brand} {booking.vehicle?.model}
           </h1>
-          <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "6px", fontWeight: 500 }}>
+          <p style={{ fontSize: "0.875rem", color: "#F0C4BC", marginTop: "6px", fontWeight: 500 }}>
             {new Date(booking.startTime).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} → {new Date(booking.endTime).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
           </p>
         </div>

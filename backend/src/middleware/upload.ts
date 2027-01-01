@@ -13,9 +13,10 @@ export type UploadCategory = (typeof CATEGORIES)[number];
 
 const ALLOWED_MIME = new Set(["image/jpeg", "image/jpg", "image/png", "application/pdf"]);
 
-for (const category of CATEGORIES) {
+function ensureCategoryDir(category: UploadCategory): string {
   const dir = path.join(env.uploadsDir, category);
   fs.mkdirSync(dir, { recursive: true });
+  return dir;
 }
 
 const storage = multer.diskStorage({
@@ -24,7 +25,11 @@ const storage = multer.diskStorage({
     if (!CATEGORIES.includes(category)) {
       return cb(new AppError("Invalid upload category", 400), "");
     }
-    cb(null, path.join(env.uploadsDir, category));
+    try {
+      cb(null, ensureCategoryDir(category));
+    } catch (err) {
+      cb(err as Error, "");
+    }
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();

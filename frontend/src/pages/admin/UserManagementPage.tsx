@@ -23,24 +23,10 @@ export function UserManagementPage() {
   }
 
   return (
-    <div style={{ maxWidth: "880px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        ADMINISTRATION
-      </p>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "20px" }}>
-        <h1
-          style={{
-            fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-            fontSize: "clamp(3rem, 7vw, 5rem)",
-            lineHeight: 0.9,
-            letterSpacing: "0.01em",
-            color: "#F9D3CD",
-            textTransform: "uppercase",
-            margin: "8px 0 0",
-          }}
-        >
-          USER ACCOUNTS.
-        </h1>
+    <div className="page-shell-md">
+      <p className="kicker">ADMINISTRATION</p>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
+        <h1 className="page-title">USER ACCOUNTS.</h1>
         <select
           className="input"
           style={{ width: "auto", padding: "8px 16px", fontSize: "0.875rem" }}

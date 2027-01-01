@@ -82,8 +82,7 @@ async function main() {
       longitude: 75.7873,
       description: "Well-maintained scooter, great for city rides near Hawa Mahal.",
       photoUrls: [
-        "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1525160354320-d8e92641c563?auto=format&fit=crop&w=1200&q=80"
+        "/images/vehicle-scooter.jpg",
       ],
       ratingAvg: 4.6,
       ratingCount: 18,
@@ -103,8 +102,8 @@ async function main() {
       longitude: 75.8267,
       description: "Perfect for a highway trip to Amber Fort.",
       photoUrls: [
-        "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=80"
+        "/images/vehicle-motorcycle.jpg",
+        "/images/hero-jaipur-motorcycle.jpg",
       ],
       ratingAvg: 4.8,
       ratingCount: 32,
@@ -124,8 +123,7 @@ async function main() {
       longitude: 75.8060,
       description: "Electric scooter, silent and eco-friendly for short city hops.",
       photoUrls: [
-        "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=80"
+        "/images/vehicle-ebike.jpg",
       ],
       ratingAvg: 4.3,
       ratingCount: 9,

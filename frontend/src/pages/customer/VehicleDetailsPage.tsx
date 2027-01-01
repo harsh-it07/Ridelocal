@@ -157,29 +157,18 @@ export function VehicleDetailsPage() {
     } catch (err) { setBookingError(getErrorMessage(err)); setPaymentStage("failed"); }
   }
 
-  if (error) return <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "56px 24px", color: "#FFAAAA", fontSize: "1.0625rem" }}>{error}</div>;
-  if (!vehicle) return <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "56px 24px" }}><Loader message="Loading ride details..." size="lg" /></div>;
+  if (error) return <div className="page-shell" style={{ color: "#FFAAAA", fontSize: "1rem" }}>{error}</div>;
+  if (!vehicle) return <div className="page-shell"><Loader message="Loading ride details..." size="lg" /></div>;
 
   return (
-    <div style={{ maxWidth: "1180px", margin: "0 auto", padding: "56px 24px" }}>
+    <div className="page-shell">
       {/* Editorial Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "20px", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", flexWrap: "wrap" }}>
         <div>
-          <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
+          <p className="kicker">
             {vehicle.vehicleType} · {vehicle.city} HUB
           </p>
-          <h1
-            style={{
-              fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-              fontWeight: 800,
-              fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
-              lineHeight: 0.92,
-              letterSpacing: "0.01em",
-              color: "#F9D3CD",
-              textTransform: "uppercase",
-              margin: "6px 0 0",
-            }}
-          >
+          <h1 className="page-title">
             {vehicle.brand} {vehicle.model}
           </h1>
         </div>
@@ -190,12 +179,12 @@ export function VehicleDetailsPage() {
       </div>
 
       {/* Gallery Frame */}
-      <div style={{ marginTop: "32px" }}>
+      <div style={{ marginTop: "24px" }}>
         <VehicleGallery photos={vehicle.photoUrls || []} altText={`${vehicle.brand} ${vehicle.model}`} />
       </div>
 
       {/* Main Grid: Specifications & Sticky Booking Panel */}
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 460px", gap: "48px", marginTop: "48px" }} className="detail-grid">
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 380px", gap: "40px", marginTop: "36px" }} className="detail-grid">
 
         {/* Left Column: Information */}
         <div>
@@ -288,8 +277,8 @@ export function VehicleDetailsPage() {
             backgroundColor: "rgba(42, 4, 9, 0.88)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
-            borderRadius: "20px",
-            padding: "36px 32px",
+            borderRadius: "16px",
+            padding: "26px 24px",
             alignSelf: "start",
             position: "sticky",
             top: "84px",

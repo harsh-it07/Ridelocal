@@ -15,23 +15,9 @@ export function OwnerBookingsPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: "880px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        OWNER FLEET PORTAL
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        RENTAL BOOKINGS.
-      </h1>
+    <div className="page-shell-md">
+      <p className="kicker">OWNER FLEET PORTAL</p>
+      <h1 className="page-title">RENTAL BOOKINGS.</h1>
 
       {error && <p style={{ marginTop: "24px", color: "#FFAAAA" }}>{error}</p>}
 
@@ -117,42 +103,28 @@ export function OwnerEarningsPage() {
   const totalEarnings = earningBookings.reduce((sum, b) => sum + Number(b.rentalAmount), 0);
 
   return (
-    <div style={{ maxWidth: "880px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        OWNER FINANCIALS
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        EARNINGS SUMMARY.
-      </h1>
+    <div className="page-shell-md">
+      <p className="kicker">OWNER FINANCIALS</p>
+      <h1 className="page-title">EARNINGS SUMMARY.</h1>
 
       {/* Editorial metric block in deep wine container */}
       <div
         style={{
-          marginTop: "40px",
+          marginTop: "32px",
           border: "1px solid rgba(249, 211, 205, 0.3)",
           backgroundColor: "#4E050E",
-          padding: "36px",
+          padding: "28px",
         }}
       >
-        <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.14em" }}>
+        <p className="kicker">
           NET PAYOUT FROM CONFIRMED RENTALS
         </p>
         <p
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            fontSize: "clamp(3.5rem, 8vw, 5.5rem)",
+            fontSize: "clamp(2.5rem, 5vw, 3.75rem)",
             color: "#F9D3CD",
-            lineHeight: 0.95,
+            lineHeight: 0.98,
             letterSpacing: "0.01em",
             margin: "8px 0 0",
           }}

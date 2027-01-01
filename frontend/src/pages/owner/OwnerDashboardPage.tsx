@@ -21,40 +21,26 @@ export function OwnerDashboardPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "56px 24px" }}>
+    <div className="page-shell">
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "24px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "20px" }}>
         <div>
-          <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-            OWNER FLEET PORTAL
-          </p>
-          <h1
-            style={{
-              fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-              fontSize: "clamp(3rem, 7vw, 5rem)",
-              lineHeight: 0.9,
-              letterSpacing: "0.01em",
-              color: "#F9D3CD",
-              textTransform: "uppercase",
-              margin: "6px 0 0",
-            }}
-          >
-            GARAGE & LISTINGS.
-          </h1>
+          <p className="kicker">OWNER FLEET PORTAL</p>
+          <h1 className="page-title">GARAGE & LISTINGS.</h1>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px" }}>
-            <span style={{ fontSize: "0.875rem", color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600 }}>Account:</span>
+            <span style={{ fontSize: "0.8125rem", color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600 }}>Account:</span>
             <StatusBadge status={user?.verificationStatus || "UNVERIFIED"} />
           </div>
         </div>
 
         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-          <Link to="/owner/bookings" className="btn-secondary" style={{ padding: "12px 20px", fontSize: "0.9375rem" }}>
+          <Link to="/owner/bookings" className="btn-secondary">
             Bookings
           </Link>
-          <Link to="/owner/earnings" className="btn-secondary" style={{ padding: "12px 20px", fontSize: "0.9375rem" }}>
+          <Link to="/owner/earnings" className="btn-secondary">
             Earnings
           </Link>
-          <Link to="/owner/vehicles/new" className="btn-primary" style={{ padding: "12px 24px", fontSize: "0.9375rem" }}>
+          <Link to="/owner/vehicles/new" className="btn-primary">
             + Add Vehicle
           </Link>
         </div>

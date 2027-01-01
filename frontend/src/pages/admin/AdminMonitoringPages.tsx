@@ -15,23 +15,9 @@ export function BookingMonitoringPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: "960px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        ADMINISTRATION
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        BOOKING MONITORING.
-      </h1>
+    <div className="page-shell-md">
+      <p className="kicker">ADMINISTRATION</p>
+      <h1 className="page-title">BOOKING MONITORING.</h1>
 
       {error && <p style={{ marginTop: "24px", color: "#FFAAAA", fontSize: "0.9375rem" }}>{error}</p>}
 
@@ -105,23 +91,9 @@ export function PaymentMonitoringPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: "960px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        ADMINISTRATION
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        PAYMENT MONITORING.
-      </h1>
+    <div className="page-shell-md">
+      <p className="kicker">ADMINISTRATION</p>
+      <h1 className="page-title">PAYMENT MONITORING.</h1>
 
       {error && <p style={{ marginTop: "24px", color: "#FFAAAA", fontSize: "0.9375rem" }}>{error}</p>}
 
@@ -210,23 +182,9 @@ export function DisputesPage() {
   }
 
   return (
-    <div style={{ maxWidth: "960px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        DISPUTE RESOLUTION
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontSize: "clamp(3rem, 7vw, 5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        REFUNDS & DISPUTES.
-      </h1>
+    <div className="page-shell-md">
+      <p className="kicker">DISPUTE RESOLUTION</p>
+      <h1 className="page-title">REFUNDS & DISPUTES.</h1>
 
       <h2 style={{ fontFamily: "'Barlow Condensed'", fontSize: "1.375rem", fontWeight: 700, color: "#FFFFFF", textTransform: "uppercase", letterSpacing: "0.06em", marginTop: "40px" }}>
         PENDING REFUND DECISIONS

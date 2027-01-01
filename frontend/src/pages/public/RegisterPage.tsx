@@ -32,13 +32,13 @@ export function RegisterPage() {
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "calc(100vh - 61px)", backgroundColor: "#680A16" }} className="register-grid">
-      {/* Left Column: Atmospheric Photography */}
-      <div style={{ position: "relative", overflow: "hidden", borderRight: "1px solid rgba(249, 211, 205, 0.2)" }} className="register-photo">
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "calc(100vh - 64px)", backgroundColor: "#680A16" }} className="register-grid">
+      {/* Left Column: Minimal Studio Motorcycle Detail */}
+      <div style={{ position: "relative", overflow: "hidden", borderRight: "1px solid rgba(249, 211, 205, 0.2)", minHeight: "calc(100vh - 64px)", backgroundColor: "#4E050E" }} className="register-photo">
         <img
-          src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80"
-          alt="Riding across Jaipur"
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          src="/images/auth-rider-minimal.jpg"
+          alt="Minimal studio detail of a classic motorcycle"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block" }}
         />
         <div
           style={{
@@ -46,15 +46,15 @@ export function RegisterPage() {
             bottom: 0,
             left: 0,
             right: 0,
-            backgroundColor: "rgba(78, 5, 14, 0.85)",
-            padding: "24px 32px",
+            backgroundColor: "rgba(54, 2, 8, 0.86)",
+            padding: "20px 28px",
             borderTop: "1px solid rgba(249, 211, 205, 0.2)",
           }}
         >
-          <p style={{ fontFamily: "'Bebas Neue'", fontSize: "2rem", color: "#F9D3CD", margin: 0, letterSpacing: "0.02em" }}>
+          <p style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "1.625rem", color: "#F9D3CD", margin: 0, letterSpacing: "0.03em", lineHeight: 1.05 }}>
             JOIN THE COMMUNITY
           </p>
-          <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", marginTop: "4px" }}>
+          <p style={{ fontSize: "0.875rem", color: "#F0C4BC", margin: "4px 0 0" }}>
             Tourist rentals and local bike owner earnings in Jaipur.
           </p>
         </div>
@@ -66,34 +66,24 @@ export function RegisterPage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "48px 64px",
-          maxWidth: "520px",
+          padding: "40px 48px",
+          maxWidth: "460px",
           width: "100%",
           margin: "0 auto",
         }}
         className="register-form-area"
       >
-        <h1
-          style={{
-            fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-            fontSize: "clamp(3rem, 7vw, 5rem)",
-            lineHeight: 0.9,
-            letterSpacing: "0.01em",
-            color: "#F9D3CD",
-            textTransform: "uppercase",
-            margin: 0,
-          }}
-        >
+        <h1 className="page-title" style={{ marginTop: 0 }}>
           START YOUR<br />JOURNEY.
         </h1>
-        <p style={{ fontSize: "1rem", color: "#F0C4BC", marginTop: "12px" }}>
+        <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", margin: "10px 0 0" }}>
           {role === "CUSTOMER"
             ? "Rent verified motorcycles and explore Jaipur at your own speed."
             : "List your two-wheeler and earn daily from vetted travelers."}
         </p>
 
         {/* Role Toggle Tabs */}
-        <div style={{ display: "flex", gap: "24px", marginTop: "24px", borderBottom: "1px solid rgba(249, 211, 205, 0.25)", paddingBottom: "12px" }}>
+        <div style={{ display: "flex", gap: "24px", marginTop: "20px", borderBottom: "1px solid rgba(249, 211, 205, 0.25)", paddingBottom: "10px" }}>
           {(["CUSTOMER", "OWNER"] as const).map((r) => (
             <button
               key={r}
@@ -101,16 +91,16 @@ export function RegisterPage() {
               onClick={() => setRole(r)}
               style={{
                 fontFamily: "'Barlow Condensed', sans-serif",
-                fontSize: "1.125rem",
+                fontSize: "1rem",
                 fontWeight: 700,
                 color: role === r ? "#FFFFFF" : "#F0C4BC",
                 textTransform: "uppercase",
-                letterSpacing: "0.06em",
+                letterSpacing: "0.07em",
                 background: "none",
                 border: "none",
                 cursor: "pointer",
                 borderBottom: role === r ? "2px solid #F9D3CD" : "2px solid transparent",
-                paddingBottom: "4px",
+                padding: "0 0 4px",
               }}
             >
               {r === "CUSTOMER" ? "I WANT TO RENT" : "I WANT TO LIST"}
@@ -118,40 +108,40 @@ export function RegisterPage() {
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} style={{ marginTop: "24px" }}>
-          <div style={{ marginBottom: "14px" }}>
+        <form onSubmit={handleSubmit} style={{ marginTop: "20px" }}>
+          <div style={{ marginBottom: "12px" }}>
             <label className="label">Full Legal Name</label>
             <input className="input" placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} required />
           </div>
-          <div style={{ marginBottom: "14px" }}>
+          <div style={{ marginBottom: "12px" }}>
             <label className="label">Email Address</label>
             <input type="email" className="input" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
-          <div style={{ marginBottom: "14px" }}>
+          <div style={{ marginBottom: "12px" }}>
             <label className="label">Phone Number (Optional)</label>
             <input className="input" placeholder="+91 ..." value={phone} onChange={(e) => setPhone(e.target.value)} />
           </div>
-          <div style={{ marginBottom: "20px" }}>
+          <div style={{ marginBottom: "18px" }}>
             <label className="label">Password</label>
             <input type="password" className="input" placeholder="Min. 8 characters" value={password} minLength={8} onChange={(e) => setPassword(e.target.value)} required />
           </div>
 
           {error && (
-            <p style={{ fontSize: "0.9375rem", color: "#FFAAAA", marginBottom: "16px" }}>{error}</p>
+            <p style={{ fontSize: "0.875rem", color: "#FFAAAA", marginBottom: "14px" }}>{error}</p>
           )}
 
           <button
             type="submit"
             disabled={submitting}
             className="btn-primary"
-            style={{ width: "100%", padding: "16px", fontSize: "0.9375rem" }}
+            style={{ width: "100%", padding: "13px" }}
           >
             {submitting ? "Creating Account..." : "Create Account →"}
           </button>
         </form>
 
-        <div style={{ marginTop: "28px", borderTop: "1px solid rgba(249, 211, 205, 0.2)", paddingTop: "18px" }}>
-          <p style={{ fontSize: "0.9375rem", color: "#F0C4BC" }}>
+        <div style={{ marginTop: "24px", borderTop: "1px solid rgba(249, 211, 205, 0.2)", paddingTop: "14px" }}>
+          <p style={{ fontSize: "0.875rem", color: "#F0C4BC", margin: 0 }}>
             Already have an account?{" "}
             <Link to="/login" style={{ fontWeight: 700, color: "#FFFFFF", borderBottom: "1px solid #FFFFFF", paddingBottom: "1px", textDecoration: "none" }}>
               Sign In →
@@ -162,9 +152,9 @@ export function RegisterPage() {
 
       <style>{`
         @media (max-width: 860px) {
-          .register-grid { grid-template-columns: 1fr !important; }
-          .register-photo { height: 35vh; border-right: none !important; border-bottom: 1px solid rgba(249, 211, 205, 0.2); }
-          .register-form-area { padding: 36px 24px !important; }
+          .register-grid { grid-template-columns: 1fr !important; min-height: auto !important; }
+          .register-photo { min-height: 0 !important; aspect-ratio: 16 / 10; border-right: none !important; border-bottom: 1px solid rgba(249, 211, 205, 0.2); }
+          .register-form-area { padding: 32px 20px 48px !important; }
         }
       `}</style>
     </div>

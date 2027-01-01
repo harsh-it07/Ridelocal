@@ -66,41 +66,42 @@ export function SearchPage() {
   }, [coords, sortBy]);
 
   return (
-    <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "56px 24px" }}>
+    <div className="page-shell">
       {/* Editorial Header */}
-      <div>
-        <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-          JAIPUR FLEET CATALOGUE
-        </p>
-        <h1
-          style={{
-            fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-            fontSize: "clamp(3.5rem, 8vw, 6rem)",
-            lineHeight: 0.9,
-            letterSpacing: "0.01em",
-            color: "#F9D3CD",
-            textTransform: "uppercase",
-            margin: "8px 0 0",
-          }}
-        >
-          FIND YOUR RIDE.
-        </h1>
-        <p style={{ fontSize: "1.0625rem", color: "#F0C4BC", marginTop: "12px", fontWeight: 500 }}>
-          Two wheels. One city. Direct peer-to-peer verified bookings.
-        </p>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
+        <div>
+          <p className="kicker">JAIPUR FLEET CATALOGUE</p>
+          <h1 className="page-title">FIND YOUR RIDE.</h1>
+          <p style={{ fontSize: "0.9375rem", color: "#F0C4BC", margin: "8px 0 0", fontWeight: 500 }}>
+            Two wheels. One city. Direct peer-to-peer verified bookings.
+          </p>
+        </div>
+        {!loading && !error && (
+          <p style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.12em", margin: 0 }}>
+            {results.length} {results.length === 1 ? "vehicle" : "vehicles"} available
+          </p>
+        )}
       </div>
 
       {/* Filter Toolbar — Styled in Dark Wine / Crimson Panel */}
       <div
         style={{
-          marginTop: "40px",
+          marginTop: "28px",
           border: "1px solid rgba(249, 211, 205, 0.25)",
           backgroundColor: "#4E050E",
-          padding: "24px",
+          padding: "20px",
         }}
       >
-        <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "flex-end" }}>
-          <div style={{ flex: "1", minWidth: "130px" }}>
+        <div
+          className="search-filter-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1.2fr 1fr 0.9fr 1fr auto",
+            gap: "12px",
+            alignItems: "flex-end",
+          }}
+        >
+          <div>
             <label className="label">City Hub</label>
             <input
               className="input"
@@ -110,7 +111,7 @@ export function SearchPage() {
               onChange={(e) => setCity(e.target.value)}
             />
           </div>
-          <div style={{ flex: "1", minWidth: "130px" }}>
+          <div>
             <label className="label">Vehicle Type</label>
             <select
               className="input"
@@ -122,8 +123,8 @@ export function SearchPage() {
               ))}
             </select>
           </div>
-          <div style={{ flex: "1", minWidth: "120px" }}>
-            <label className="label">Max Price / Day</label>
+          <div>
+            <label className="label">Max / Day</label>
             <input
               className="input"
               placeholder="₹ Amount"
@@ -132,7 +133,7 @@ export function SearchPage() {
               onChange={(e) => setMaxPrice(e.target.value)}
             />
           </div>
-          <div style={{ flex: "1", minWidth: "130px" }}>
+          <div>
             <label className="label">Sort Order</label>
             <select
               className="input"
@@ -146,33 +147,56 @@ export function SearchPage() {
             </select>
           </div>
           <div style={{ display: "flex", gap: "8px" }}>
-            <button onClick={runSearch} className="btn-primary" style={{ padding: "14px 28px" }}>
-              Filter Fleet →
+            <button onClick={runSearch} className="btn-primary" style={{ height: "43px" }}>
+              Filter →
             </button>
-            <button onClick={detectLocation} className="btn-secondary" style={{ padding: "14px 18px", fontSize: "0.875rem" }}>
-              Use GPS
+            <button onClick={detectLocation} className="btn-secondary" style={{ height: "43px", paddingInline: "14px" }}>
+              GPS
             </button>
           </div>
         </div>
       </div>
 
-      {locationError && <p style={{ marginTop: "12px", fontSize: "0.9375rem", color: "#F9D3CD" }}>{locationError}</p>}
+      {locationError && <p style={{ marginTop: "10px", fontSize: "0.875rem", color: "#F9D3CD" }}>{locationError}</p>}
 
-      {/* Results List */}
-      <div style={{ marginTop: "48px" }}>
+      {/* Results Grid — 3-col desktop, 2-col tablet, 1-col mobile with crisp 4:3 cards */}
+      <div style={{ marginTop: "36px" }}>
         {loading && <Loader message="Searching nearby verified fleet..." />}
-        {error && <p style={{ color: "#FF9B9B", fontSize: "1.0625rem" }}>{error}</p>}
+        {error && <p style={{ color: "#FF9B9B", fontSize: "0.9375rem" }}>{error}</p>}
         {!loading && results.length === 0 && !error && (
-          <div style={{ padding: "48px 0", textAlign: "left" }}>
-            <p style={{ color: "#F0C4BC", fontSize: "1.125rem" }}>
+          <div style={{ padding: "40px 24px", border: "1px solid rgba(249, 211, 205, 0.2)", backgroundColor: "rgba(0,0,0,0.16)" }}>
+            <p style={{ color: "#F0C4BC", fontSize: "1rem", margin: 0 }}>
               No vehicles matched your search filters. Try widening the price or selecting all vehicle types.
             </p>
           </div>
         )}
-        {results.map((v) => (
-          <VehicleCard key={v.id} vehicle={v} />
-        ))}
+        {!loading && results.length > 0 && (
+          <div className="vehicle-grid">
+            {results.map((v) => (
+              <VehicleCard key={v.id} vehicle={v} />
+            ))}
+          </div>
+        )}
       </div>
+
+      <style>{`
+        @media (max-width: 960px) {
+          .search-filter-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+          .search-filter-grid > div:last-child {
+            grid-column: 1 / -1;
+          }
+          .search-filter-grid > div:last-child > button:first-child {
+            flex: 1;
+          }
+        }
+        @media (max-width: 520px) {
+          .search-filter-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

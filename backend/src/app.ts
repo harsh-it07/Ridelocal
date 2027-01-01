@@ -21,13 +21,36 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 export function createApp() {
   const app = express();
 
+  const allowedOrigins = env.clientOrigin
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   app.use(helmet());
-  app.use(cors({ origin: env.clientOrigin, credentials: true }));
+  app.use(
+    cors({
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
+      credentials: true,
+    })
+  );
   app.use(morgan(env.nodeEnv === "development" ? "dev" : "combined"));
   app.use(cookieParser());
 
   app.use(express.json({ limit: "2mb" }));
 
+  app.get("/", (_req, res) =>
+    res.json({
+      name: "RideLocal API",
+      status: "ok",
+      health: "/api/health",
+      time: new Date().toISOString(),
+    })
+  );
   app.get("/api/health", (_req, res) => res.json({ status: "ok", time: new Date().toISOString() }));
 
   app.use("/api/auth", authRouter);

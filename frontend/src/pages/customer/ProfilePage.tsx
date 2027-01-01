@@ -32,24 +32,9 @@ export function ProfilePage() {
   if (!user) return null;
 
   return (
-    <div style={{ maxWidth: "600px", margin: "0 auto", padding: "56px 24px" }}>
-      <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#F0C4BC", textTransform: "uppercase", letterSpacing: "0.15em" }}>
-        ACCOUNT PROFILE
-      </p>
-      <h1
-        style={{
-          fontFamily: "'Bebas Neue', 'Barlow Condensed', sans-serif",
-          fontWeight: 800,
-          fontSize: "clamp(2.75rem, 6vw, 4.5rem)",
-          lineHeight: 0.9,
-          letterSpacing: "0.01em",
-          color: "#F9D3CD",
-          textTransform: "uppercase",
-          margin: "8px 0 0",
-        }}
-      >
-        YOUR DETAILS.
-      </h1>
+    <div className="page-shell-sm">
+      <p className="kicker">ACCOUNT PROFILE</p>
+      <h1 className="page-title">YOUR DETAILS.</h1>
 
       <div style={{ marginTop: "40px", borderTop: "1px solid rgba(249, 211, 205, 0.3)", paddingTop: "28px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "28px", backgroundColor: "#4E050E", padding: "16px 20px", border: "1px solid rgba(249, 211, 205, 0.2)" }}>
